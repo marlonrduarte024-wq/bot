@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bot-Ascomp</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#000;color:#fff;overflow-x:hidden}
+section{padding:80px 20px}
+h1{font-size:34px;line-height:1.2;font-weight:800}
+h2{font-size:24px;margin-bottom:25px;text-align:center}
+p{color:#b3b3b3;line-height:1.6}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;text-align:center}
+.logo-top{width:180px;margin:0 auto 40px auto}
+.logo-bottom{width:90px;margin:40px auto 0 auto;opacity:.8}
+
+.gradient-bg{
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at top left,#00ffae33,transparent 40%),
+radial-gradient(circle at bottom right,#00bfff33,transparent 40%);
+filter:blur(80px);
+z-index:0
+}
+
+.hero-content{position:relative;z-index:1}
+
+/* PHONE */
+.phone{
+margin:60px auto 0;
+width:260px;
+height:500px;
+border-radius:40px;
+padding:15px;
+background:linear-gradient(145deg,#111,#1c1c1c);
+border:1px solid #222;
+box-shadow:0 0 40px #00ffae33,0 0 60px #00bfff22
+}
+
+.screen{
+background:#000;
+border-radius:30px;
+height:100%;
+padding:15px;
+display:flex;
+flex-direction:column;
+overflow:hidden
+}
+
+/* WhatsApp Simulation */
+.wa-header{
+font-size:12px;
+color:#ccc;
+margin-bottom:8px
+}
+
+.wa-count{
+font-size:11px;
+color:#00ffae;
+margin-top:3px
+}
+
+.wa-chat-list{
+flex:1;
+overflow:hidden;
+position:relative
+}
+
+.chat-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:8px 0;
+border-bottom:1px solid #111;
+animation:slideIn .4s ease
+}
+
+.chat-info{max-width:70%}
+
+.chat-name{
+font-size:13px;
+font-weight:600
+}
+
+.chat-msg{
+font-size:11px;
+color:#888;
+white-space:nowrap;
+overflow:hidden;
+text-overflow:ellipsis
+}
+
+.chat-meta{
+text-align:right;
+font-size:10px
+}
+
+.unread{
+background:#00ffae;
+color:#000;
+border-radius:10px;
+padding:2px 6px;
+font-size:10px;
+margin-top:3px;
+display:inline-block
+}
+
+@keyframes slideIn{
+from{opacity:0;transform:translateY(-10px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* Videos */
+.video-section{text-align:center}
+.video-wrapper{position:relative;max-width:700px;margin:0 auto 60px auto}
+.video-wrapper video{width:100%;border-radius:20px;box-shadow:0 0 40px #00ffae33}
+
+.sound-btn{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(0,0,0,.55);
+border-radius:20px;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+transition:.3s
+}
+.sound-btn:hover{background:rgba(0,0,0,.7)}
+
+.cta{text-align:center}
+.btn{
+display:inline-block;
+width:100%;
+padding:18px;
+font-size:18px;
+font-weight:700;
+border:none;
+border-radius:18px;
+background:linear-gradient(90deg,#00ffae,#00bfff);
+color:#000;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 25px #00ffae88
+}
+.btn:hover{transform:scale(1.03)}
+
+.small{font-size:14px;color:#888;margin-top:15px}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:all .8s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+<div class="gradient-bg"></div>
+<div class="hero-content">
+
+<img src="landing/logo.jpg" class="logo-top fade-in">
+
+<h1>¿Tus chats están colapsando?</h1>
+<p style="margin-top:20px;max-width:600px;margin-left:auto;margin-right:auto;">
+Es normal tener un chat asi cuando Tienes que hacer todos los procesos manualmente👇👇👇.
+</p>
+
+<div class="phone fade-in">
+<div class="screen">
+
+<div class="wa-header">
+<div>WhatsApp</div>
+<div class="wa-count"><span id="msgCount">12</span> mensajes sin responder</div>
+</div>
+
+<div class="wa-chat-list" id="chatList"></div>
+
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="video-section">
+
+<h2>Te afrecemos una solución</h2>
+<h3>Nuestro Gestor de pedidos por WhatsApp conectado a tu pos ASCOMP</h>
+<h4>Mira como funciona👇👇👇</h>
+
+<div class="video-wrapper fade-in">
+<video autoplay muted loop playsinline>
+<source src="landing/promo.mp4" type="video/mp4">
+</video>
+<div class="sound-btn">🔊 Toca para Ver</div>
+</div>
+
+<h2>Generación automática de promociones</h2>
+<div class="video-wrapper fade-in">
+<video autoplay muted loop playsinline>
+<source src="landing/pro.mp4" type="video/mp4">
+</video>
+<div class="sound-btn">🔊 Toca para Ver</div>
+</div>
+
+<h2>Cliente frecuente y pedido sugerido</h2>
+<div class="video-wrapper fade-in">
+<video autoplay muted loop playsinline>
+<source src="landing/fre.mp4" type="video/mp4">
+</video>
+<div class="sound-btn">🔊 Toca para Ver</div>
+</div>
+
+</section>
+
+<section class="cta">
+
+<h2>Automatiza tu restaurante con un asistente inteligente</h2>
+
+<p style="max-width:650px;margin:0 auto 30px auto;">
+ASCOMP  te ofrece una conexión directa de tu WhatsApp con tu POS.
+Recibe pedidos organizados, confirma valor de domicilio y tiempo estimado de entrega,
+genera promociones y reconoce clientes frecuentes sin que tú tengas que responder manualmente.
+</p>
+
+<div style="max-width:600px;margin:0 auto 40px auto;text-align:left;color:#b3b3b3;line-height:1.8;">
+✔ Respuestas automáticas basadas en tu carta<br>
+✔ Pedidos directos al sistema: el cajero acepta el pedido ,se imprime comanda y se guarda en el pos<br>
+✔ Promociones automáticas<br>
+✔ Cliente frecuente detectado<br>
+✔ Ahorra horas todos los días
+</div>
+
+<button class="btn" onclick="window.location.href='https://wa.me/573108094441'">
+Solicita mas información
+</button>
+
+<div class="small">
+Potenciado por ASCOMP · Soporte incluido · Sin paquetes ni limite de mensajes
+</div>
+
+<img src="landing/logo.png" class="logo-bottom fade-in">
+
+</section>
+
+<script>
+/* Scroll animation */
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible')
+}
+})
+});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+
+/* WhatsApp animation */
+const names=["Mayra Vargas 🍔","Andres 🍕","Javier","María","David","Xiomara","Daniela ⭐","Martin","Thalia"];
+const messages=["Me confirmas el pedido?","Ya hice la transferencia","Tienen promo hoy?","Cuánto vale la hamburguesa?","Me envías el menú?","El domicilio cuánto tarda?","Quiero hacer un pedido","Te envié el comprobante"];
+
+let count=12;
+const chatList=document.getElementById("chatList");
+const msgCount=document.getElementById("msgCount");
+
+function addChat(){
+const chat=document.createElement("div");
+chat.className="chat-item";
+
+const randomName=names[Math.floor(Math.random()*names.length)];
+const randomMsg=messages[Math.floor(Math.random()*messages.length)];
+const unread=Math.floor(Math.random()*5)+1;
+const time=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+
+chat.innerHTML=`
+<div class="chat-info">
+<div class="chat-name">${randomName}</div>
+<div class="chat-msg">${randomMsg}</div>
+</div>
+<div class="chat-meta">
+<div>${time}</div>
+<div class="unread">${unread}</div>
+</div>
+`;
+
+chatList.prepend(chat);
+count+=unread;
+msgCount.textContent=count;
+
+if(chatList.children.length>7){
+chatList.removeChild(chatList.lastChild);
+}
+}
+
+setInterval(addChat,1500);
+
+/* Video audio control */
+const allWrappers=document.querySelectorAll('.video-wrapper');
+
+allWrappers.forEach(wrapper=>{
+const video=wrapper.querySelector('video');
+const btn=wrapper.querySelector('.sound-btn');
+
+btn.addEventListener('click',()=>{
+allWrappers.forEach(otherWrapper=>{
+const otherVideo=otherWrapper.querySelector('video');
+const otherBtn=otherWrapper.querySelector('.sound-btn');
+if(otherVideo!==video){
+otherVideo.muted=true;
+otherBtn.style.display='flex';
+}
+});
+video.muted=false;
+video.play();
+btn.style.display='none';
+});
+});
+</script>
+
+</body>
+</html>
